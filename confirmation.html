@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrierung bestätigt</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="logo-area">
+            <div class="logo-circle">KS</div>
+            <div>
+                <h1>Kleiderspenden-Portal</h1>
+                <p class="subtitle">Digitale Registrierung von Kleiderspenden</p>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Startseite</a>
+            <a href="index.html#formular">Neue Registrierung</a>
+            <a href="index.html#hinweise">Hinweise</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container my-4">
+    <section class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="card-title">Registrierung erfolgreich</h2>
+            <p class="card-text">Die Kleiderspende wurde erfolgreich registriert.</p>
+        </div>
+    </section>
+
+    <section class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div id="confirmationBox">
+                <p><strong>Art der Kleidung:</strong> <span id="confClothing"></span></p>
+                <p><strong>Krisengebiet:</strong> <span id="confRegion"></span></p>
+                <p><strong>Übergabeart:</strong> <span id="confDelivery"></span></p>
+                <p><strong>Straße und Hausnummer:</strong> <span id="confStreet"></span></p>
+                <p><strong>Postleitzahl:</strong> <span id="confPlz"></span></p>
+                <p><strong>Ort:</strong> <span id="confCity"></span></p>
+                <p><strong>Datum:</strong> <span id="confDate"></span></p>
+                <p><strong>Uhrzeit:</strong> <span id="confTime"></span></p>
+                <p><strong>Registrierungsort:</strong> <span id="confPlace"></span></p>
+            </div>
+
+            <a class="btn btn-outline-primary mt-3" href="index.html">
+                Zurück zur Startseite
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p><strong>Rechtliche Hinweise</strong></p>
+        <p>Impressum | Datenschutz | Kontakt</p>
+    </div>
+</footer>
+
+<script>
+    const clothing = localStorage.getItem("clothing") || "-";
+    const region = localStorage.getItem("region") || "-";
+    const delivery = localStorage.getItem("delivery") || "-";
+    const street = localStorage.getItem("street") || "-";
+    const plz = localStorage.getItem("plz") || "-";
+    const city = localStorage.getItem("city") || "-";
+
+    const now = new Date();
+    const date = now.toLocaleDateString("de-DE");
+    const time = now.toLocaleTimeString("de-DE");
+
+    let deliveryText = "";
+    let placeText = "";
+    let streetText = street;
+    let plzText = plz;
+    let cityText = city;
+
+    if (delivery === "office") {
+        deliveryText = "Übergabe an der Geschäftsstelle";
+        placeText = "Geschäftsstelle München";
+        streetText = "-";
+        plzText = "-";
+        cityText = "München";
+    } else if (delivery === "pickup") {
+        deliveryText = "Abholung";
+        placeText = "Abholadresse";
+    } else {
+        deliveryText = "-";
+        placeText = "-";
+    }
+
+    document.getElementById("confClothing").innerText = clothing;
+    document.getElementById("confRegion").innerText = region;
+    document.getElementById("confDelivery").innerText = deliveryText;
+    document.getElementById("confStreet").innerText = streetText;
+    document.getElementById("confPlz").innerText = plzText;
+    document.getElementById("confCity").innerText = cityText;
+    document.getElementById("confDate").innerText = date;
+    document.getElementById("confTime").innerText = time;
+    document.getElementById("confPlace").innerText = placeText;
+</script>
+
+</body>
+</html>

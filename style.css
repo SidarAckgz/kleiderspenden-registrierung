@@ -1,0 +1,118 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.5;
+}
+
+.site-header {
+    background-color: #1f4e79;
+    color: white;
+    padding: 20px 0;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.logo-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: white;
+    color: #1f4e79;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.site-header h1 {
+    margin: 0;
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.main-nav a:hover {
+    text-decoration: underline;
+}
+
+fieldset {
+    border: 1px solid #ccd6e0;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 8px;
+    font-size: 16px;
+}
+
+#addressField {
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+#confirmationBox {
+    background-color: #f0f4f8;
+    border: 1px solid #d3dbe3;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+#confirmationBox p:last-child {
+    margin-bottom: 0;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #e9eef3;
+    color: #444;
+    margin-top: 30px;
+}
+
+.site-footer p {
+    margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .logo-area {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .site-header {
+        padding: 18px 0;
+    }
+}

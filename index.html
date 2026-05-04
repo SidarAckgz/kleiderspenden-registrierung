@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kleiderspenden Registrierung</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="logo-area">
+            <div class="logo-circle">KS</div>
+            <div>
+                <h1>Kleiderspenden-Portal</h1>
+                <p class="subtitle">Digitale Registrierung von Kleiderspenden</p>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Startseite</a>
+            <a href="#formular">Spende registrieren</a>
+            <a href="#hinweise">Hinweise</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container my-4">
+    <section class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="card-title">Spende registrieren</h2>
+            <p class="card-text">
+                Über dieses Portal können Kleiderspenden für aktuelle Krisengebiete erfasst werden.
+                Die Registrierung kann entweder für eine persönliche Übergabe an der Geschäftsstelle
+                oder für eine Abholung im Raum München erfolgen.
+            </p>
+        </div>
+    </section>
+
+    <section class="card shadow-sm mb-4" id="formular">
+        <div class="card-body">
+            <form id="donationForm">
+
+                <div id="errorMessage" class="alert alert-danger d-none" role="alert"></div>
+
+                <fieldset class="mb-4">
+                    <legend>Art der Übergabe</legend>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="delivery" id="deliveryOffice" value="office" checked>
+                        <label class="form-check-label" for="deliveryOffice">
+                            Übergabe an der Geschäftsstelle
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="delivery" id="deliveryPickup" value="pickup">
+                        <label class="form-check-label" for="deliveryPickup">
+                            Abholung
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="mb-3">
+                    <label for="clothing" class="form-label">Art der Kleidung:</label>
+                    <select id="clothing" class="form-select">
+                        <option>Jacken</option>
+                        <option>Hosen</option>
+                        <option>Schuhe</option>
+                        <option>Pullover</option>
+                        <option>Kinderkleidung</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="region" class="form-label">Krisengebiet:</label>
+                    <select id="region" class="form-select">
+                        <option>Ukraine</option>
+                        <option>Syrien</option>
+                        <option>Sudan</option>
+                        <option>Gaza</option>
+                    </select>
+                </div>
+
+                <div id="addressField" style="display:none;">
+                    <h3 class="mt-4">Abholadresse</h3>
+
+                    <div class="mb-3">
+                        <label for="street" class="form-label">Straße und Hausnummer:</label>
+                        <input type="text" id="street" class="form-control" placeholder="z. B. Hauptstraße 12">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="plz" class="form-label">Postleitzahl:</label>
+                        <input type="text" id="plz" class="form-control" placeholder="z. B. 80331">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="city" class="form-label">Ort:</label>
+                        <input type="text" id="city" class="form-control" placeholder="z. B. München">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Registrierung abschließen
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="card shadow-sm mb-4" id="hinweise">
+        <div class="card-body">
+            <h2 class="card-title">Hinweise zur Registrierung</h2>
+            <ul class="mb-0">
+                <li>Bei einer Abholung muss eine vollständige Adresse angegeben werden.</li>
+                <li>Die Abholung ist nur im Raum München möglich.</li>
+                <li>Nach erfolgreicher Registrierung wird eine Bestätigungsseite angezeigt.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p><strong>Rechtliche Hinweise</strong></p>
+        <p>Impressum | Datenschutz | Kontakt</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
